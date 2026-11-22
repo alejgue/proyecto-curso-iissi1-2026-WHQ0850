@@ -561,8 +561,7 @@ Un cliente puede alquilar el mismo libro varias veces a lo largo del año. Por e
 |:-------|:-------|:-------|:-------|:-------|:-------|:-------|:-------|:-------|:-------|:-------|
 | TRIG-Alquileres-1 |     <p align="center"> x </p>     |        |        |        |        |        |        |        |        |        |
 | TRIG-Alquileres-2 |        |        |     <p align="center"> x </p>    |        |       |        |        |        |        |        |
-| TRIG-Alquileres-3 |        |        |        |        |        |        |        |        |        |        |
-| TRIG-Alquileres-4 |        |        |        |        |        |    <p align="center"> x </p>     |        |        |        |        |
+| TRIG-Alquileres-3 |        |        |        |        |        |    <p align="center"> x </p>     |        |        |        |        |
 | TRIG-CopiasFisicas |        |        |        |        |        |        |     <p align="center"> x </p>     |       |        |        |
 | TRIG-Clientes |        |        |        |        |        |        |        |      <p align="center"> x </p>     |        |        |
 | TRIG-Escritores |        |        |        |        |        |        |        |         |     <p align="center"> x </p>     |        |
