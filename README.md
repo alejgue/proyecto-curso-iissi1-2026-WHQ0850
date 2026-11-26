@@ -559,15 +559,15 @@ Un cliente puede alquilar el mismo libro varias veces a lo largo del año. Por e
 
 |       | RN-1   | RN-2  | RN-3   | RN-4   | RN-5   |  RN-6   |  RN-7   |  RN-8   |  RN-9   |  RN-10   |
 |:-------|:-------|:-------|:-------|:-------|:-------|:-------|:-------|:-------|:-------|:-------|
-| TRIG-Alquileres-1 |     <p align="center"> x </p>     |        |        |        |        |        |        |        |        |        |
-| TRIG-Alquileres-2 |        |        |     <p align="center"> x </p>    |        |       |        |        |        |        |        |
-| TRIG-Alquileres-3 |        |        |        |        |        |    <p align="center"> x </p>     |        |        |        |        |
-| TRIG-CopiasFisicas |        |        |        |        |        |        |     <p align="center"> x </p>     |       |        |        |
-| TRIG-Clientes |        |        |        |        |        |        |        |      <p align="center"> x </p>     |        |        |
-| TRIG-Escritores |        |        |        |        |        |        |        |         |     <p align="center"> x </p>     |        |
-| CHECK-Usuarios |        |        |        |        |        |        |        |        |        |    <p align="center"> x </p>     |
-| CHECK-Alquileres |        |    <p align="center"> x </p>      |        |        |        |        |        |        |        |        |
-| CHECK-Escritores |        |        |        |        |        |        |        |        |    <p align="center"> x </p>      |        |
+| TRIG-check_max_alquileres |     <p align="center"> x </p>     |        |        |        |        |        |        |        |        |        |
+| TRIG-check_alquilable |        |        |     <p align="center"> x </p>    |        |       |        |        |        |        |        |
+| TRIG-socioSancionado |        |        |        |        |        |    <p align="center"> x </p>     |        |        |        |        |
+| TRIG-capacidadSucursal |        |        |        |        |        |        |     <p align="center"> x </p>     |       |        |        |
+| TRIG-fecha_baja |        |        |        |        |        |        |        |      <p align="center"> x </p>     |        |        |
+| TRIG-fecha_muerte_escritor |        |        |        |        |        |        |        |         |     <p align="center"> x </p>     |        |
+| CONSTRAINT-chk_usuarios_contrasena |        |        |        |        |        |        |        |        |        |    <p align="center"> x </p>     |
+| CONSTRAINT-chk_alquileres_fecha_devolucion |        |    <p align="center"> x </p>      |        |        |        |        |        |        |        |        |
+| CONSTRAINT-chk_escritores_fecha_muerte |        |        |        |        |        |        |        |        |    <p align="center"> x </p>      |        |
 
 
 Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
