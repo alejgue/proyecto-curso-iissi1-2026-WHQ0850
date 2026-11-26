@@ -486,17 +486,17 @@ Se comprueba el comportamiento del sistema ante operaciones de consulta y prést
 
 - Relaciones obtenidas al aplicar la transformación del modelo conceptual.
 
-* **Usuario** (!idUsuario, nombre, apellido, telefono, direccion, contraseña, fechaRegistro)
-* **Cliente** (!idCliente, @idUsuario, #numeroSocio, sancionado, fechaBaja)
-* **Gestor** (!idGestor, @idUsuario, #numeroEmpleado)
-* **Sucursal** (!idSucursal, #nombreSucursal, direccion, telefono, horarioAtencion, capacidadMaxima, @idGestor)
-* **CopiaFisica** (!codigoBarras, estado, estanteria, @isbn, @idSucursal)
-* **Libro** (!isbn, titulo, añoPublicacion, editorial, idioma)
-* **Escritor** (!idEscritor, nombre, apellido, biografia, fechaNacimiento, fechaMuerte)
-* **LibroEscritor** (!idLibroEscritor, #(@isbn, @idEscritor))
-* **Genero** (!idGenero, #nombre)
-* **LibroGenero** (!idLibroGenero, #(@isbn, @idGenero))
-* **Alquiler** (!idAlquiler, @idCliente, fechaLimiteDevolucion, fechaDevolucionEfectiva, #(@codigoBarras, fechaAlquiler))
+* **Usuarios** (!id, nombre, apellido, telefono, direccion, contraseña, fechaRegistro)
+* **Clientes** (!id, @usuarioId, #numeroSocio, fechaSancion, fechaBaja)
+* **Gestores** (!id, @usuarioId, #numeroEmpleado)
+* **Sucursales** (!id, #nombreSucursal, direccion, #telefono, horarioAtencion, capacidadMaxima, @gestorId)
+* **Libros** (!isbn, titulo, añoPublicacion, editorial, idioma)
+* **CopiasFisicas** (!codigoBarras, @libroIsbn, @sucursalId, estado, estanteria)
+* **Escritores** (!id, nombre, apellido, biografia, fechaNacimiento, fechaMuerte)
+* **Generos** (!id, #nombre)
+* **LibrosEscritores** (!id, #(@libroIsbn, @escritorId))
+* **LibrosGeneros** (!id, #(@libroIsbn, @generoId))
+* **Alquileres** (!id, @clienteId, fechaLimiteDevolucion, fechaDevolucionEfectiva, #(@clienteId, @copiaFisicaCodigoBarras, fechaAlquiler))
 
 Restricciones en lenguaje natural:
 
