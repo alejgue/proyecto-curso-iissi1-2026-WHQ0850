@@ -44,9 +44,9 @@ DECLARE activos INT;
 
     SELECT estado INTO estd
     FROM CopiasFisicas
-    WHERE codigoBarras = NEW.copiaFisicaCodigoBarras;
+    WHERE CodigoBarras = NEW.copiaFisicaCodigoBarras;
     
-    IF estd <> 'bien' THEN
+    IF estd <> 'Bien' THEN
     SIGNAL SQLSTATE '45000'
     SET MESSAGE_TEXT = 'La copia fisica esta deteriorada';
     END IF;
@@ -55,7 +55,7 @@ DECLARE activos INT;
 
     SELECT COUNT(*) INTO activos 
     FROM Alquileres
-    WHERE codigoBarras = NEW.codigoBarras 
+    WHERE copiaFisicaCodigoBarras = NEW.copiaFisicaCodigoBarras
     AND fechaDevolucionEfectiva IS NULL; 
     
     IF (activos > 0) THEN
@@ -76,15 +76,15 @@ CREATE TRIGGER socioSancionado BEFORE INSERT ON Alquileres
 FOR EACH ROW
 BEGIN
 
-DECLARE sancion BOOLEAN;
+DECLARE v_fechaSancion DATE;
 
 --compruebo si el cliente esta sancionado
 
-    SELECT sancionado INTO sancion
+    SELECT fechaSancion INTO v_fechaSancion
     FROM Clientes
     WHERE id = NEW.clienteId;
     
-    IF sancion = TRUE THEN
+    IF v_fechaSancion IS NOT NULL THEN
     SIGNAL SQLSTATE '45000'
     SET MESSAGE_TEXT = 'El cliente esta sancionado';
     END IF;
@@ -198,7 +198,7 @@ DELIMITER ;
 DELIMITER //
 
 CREATE TRIGGER cliente_fechaBaja_insert
-BEFORE INSERT ON Cliente
+BEFORE INSERT ON Clientes
 FOR EACH ROW
 BEGIN
 
@@ -214,8 +214,8 @@ BEGIN
     
     -- Comprobar que no sea anterior a fechaRegistro del Usuario
         SELECT fechaRegistro INTO v_fechaRegistro
-        FROM Usuario
-        WHERE idUsuario = NEW.idUsuario;
+        FROM Usuarios
+        WHERE id = NEW.usuarioId;
     
         IF v_fechaRegistro IS NOT NULL AND NEW.fechaBaja < v_fechaRegistro THEN
         SIGNAL SQLSTATE '45000'
@@ -228,7 +228,7 @@ END //
 --si tengo q agregarlo
 
 CREATE TRIGGER cliente_fechaBaja_update
-BEFORE UPDATE ON Cliente
+BEFORE UPDATE ON Clientes
 FOR EACH ROW
 BEGIN
     DECLARE v_fechaRegistro DATE;
@@ -242,8 +242,8 @@ BEGIN
 
         -- Comprobar que no sea anterior a fechaRegistro del Usuario
         SELECT fechaRegistro INTO v_fechaRegistro
-        FROM Usuario
-        WHERE idUsuario = NEW.idUsuario;
+        FROM Usuarios
+        WHERE id = NEW.usuarioId;
 
         IF v_fechaRegistro IS NOT NULL AND NEW.fechaBaja < v_fechaRegistro THEN
             SIGNAL SQLSTATE '45000'
