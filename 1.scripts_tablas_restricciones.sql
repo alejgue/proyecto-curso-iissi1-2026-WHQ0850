@@ -1,12 +1,13 @@
 CREATE TABLE Usuarios (
 	id INT PRIMARY KEY AUTO_INCREMENT,
 	nombre VARCHAR(255) NOT NULL,
-	contraseña VARCHAR(255) NOT NULL CHECK (CHAR_LENGTH(contraseña) >= 8), -- CHECK-1
+	contraseña VARCHAR(255) NOT NULL,
 	telefono VARCHAR(30) NOT NULL UNIQUE,
 	apellido VARCHAR(255) NOT NULL,
 	direccion VARCHAR(255) NOT NULL,
-	fechaRegistro DATE NOT NULL
-   );
+	fechaRegistro DATE NOT NULL,
+	CONSTRAINT chk_usuarios_contrasena CHECK (CHAR_LENGTH(contraseña) >= 8)
+);
    
 CREATE TABLE Clientes (
 	id INT PRIMARY KEY AUTO_INCREMENT,
@@ -67,18 +68,19 @@ CREATE TABLE Alquileres (
 	id INT PRIMARY KEY AUTO_INCREMENT,
 	fechaAlquiler DATE NOT NULL,
 	fechaLimiteDevolucion DATE NOT NULL,
-	fechaDevolucionEfectiva DATE CHECK (fechaDevolucionEfectiva IS NULL OR fechaDevolucionEfectiva > fechaAlquiler),  -- CHECK-2
+	fechaDevolucionEfectiva DATE,
 	clienteId INT NOT NULL,
 	copiaFisicaCodigoBarras VARCHAR(20) NOT NULL,
 	FOREIGN KEY(clienteId) REFERENCES Clientes(id),
 	FOREIGN KEY(copiaFisicaCodigoBarras) REFERENCES CopiasFisicas(codigoBarras),	
-		UNIQUE (clienteId, copiaFisicaCodigoBarras, fechaAlquiler)
+		UNIQUE (clienteId, copiaFisicaCodigoBarras, fechaAlquiler),
+	CONSTRAINT chk_alquileres_fecha_devolucion CHECK (fechaDevolucionEfectiva IS NULL OR fechaDevolucionEfectiva > fechaAlquiler)
 );
 
 
 CREATE TABLE Generos (
-id INT PRIMARY KEY AUTO_INCREMENT,
-nombre VARCHAR(255) NOT NULL UNIQUE
+	id INT PRIMARY KEY AUTO_INCREMENT,
+	nombre VARCHAR(255) NOT NULL UNIQUE
 );
 
 CREATE TABLE LibrosGeneros (
@@ -100,7 +102,8 @@ CREATE TABLE Escritores (
 	apellido VARCHAR(255) NOT NULL,
 	biografia TEXT NOT NULL,
 	fechaNacimiento DATE NOT NULL,
-	fechaMuerte DATE CHECK (fechaMuerte IS NULL OR fechaMuerte > fechaNacimiento) -- CHECK-3
+	fechaMuerte DATE,
+	CONSTRAINT chk_escritores_fecha_muerte CHECK (fechaMuerte IS NULL OR fechaMuerte > fechaNacimiento)
 );
 
 CREATE TABLE LibrosEscritores (
