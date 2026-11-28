@@ -102,7 +102,7 @@ INSERT INTO Alquileres (id, clienteId, fechaLimiteDevolucion, fechaDevolucionEfe
 -- Casos de prueba que deben ACTIVAR cada trigger
 
 -- check_max_alquileres
---INSERT INTO Alquileres (id, clienteId, fechaLimiteDevolucion, fechaDevolucionEfectiva, copiaFisicaCodigoBarras, fechaAlquiler)
+-- INSERT INTO Alquileres (id, clienteId, fechaLimiteDevolucion, fechaDevolucionEfectiva, copiaFisicaCodigoBarras, fechaAlquiler)
 -- VALUES (101, 1, '2027-01-10', NULL, 'CB-0001', '2027-01-01');
 
 -- check_max_alquileres
