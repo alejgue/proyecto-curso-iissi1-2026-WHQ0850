@@ -73,13 +73,13 @@ Como gestor del sistema, quiero registrar y consultar los datos específicos de 
 Como administrador del sistema, quiero registrar y consultar la información de los gestores para identificar al personal laboral y asignarles sus sucursales de trabajo (número de empleado y sucursales asignadas).
 
 #### R.I.4. Información de alquileres
-Como gestor del sistema, quiero registrar y consultar la información de los alquileres para controlar las operaciones de préstamo y conservar su historial (fecha de alquiler, fecha límite de devolución, fecha de devolución efectiva y estado del alquiler).
+Como gestor del sistema, quiero registrar y consultar la información de los alquileres para controlar las operaciones de préstamo y conservar su historial (fecha de alquiler, fecha límite de devolución, fecha de devolución efectiva y estado del alquiler(activo, vencido, devuelto)).
 
 #### R.I.5. Información de libros
 Como gestor del sistema, quiero registrar y consultar la información del catálogo bibliográfico para mantener actualizado el fondo de obras (ISBN, título, año de publicación, editorial, idioma, escritores y géneros literarios asociados).
 
 #### R.I.6. Información de copias físicas
-Como gestor del sistema, quiero registrar y consultar la información de los ejemplares físicos para controlar su localización y estado de conservación (código de barras, estado físico, estantería, disponibilidad derivada, libro asociado y sucursal de depósito).
+Como gestor del sistema, quiero registrar y consultar la información de los ejemplares físicos para controlar su localización y estado de conservación (código de barras, estado físico (bien, mal), estantería, disponibilidad derivada (disponible, noDisponible), libro asociado y sucursal de depósito).
 
 #### R.I.7. Información de sucursales
 Como gestor del sistema, quiero registrar y consultar la información de las sucursales para conocer sus datos de contacto, horarios y límites de inventario (nombre de la sucursal, dirección, teléfono, horario de atención y capacidad máxima de ejemplares).
@@ -107,7 +107,7 @@ El estado de un alquiler se calcula de la siguiente forma:
 #### R.N.5. Disponibilidad derivada de los alquileres
 La disponibilidad de una copia física se deriva de sus alquileres:
 - "disponible": no tiene ningún alquiler activo.
-- "noDisponible": tiene al menos un alquiler activo
+- "noDisponible": tiene un alquiler activo
 
 #### R.N.6. Clientes con sanción activa
 Un cliente que tenga una sanción vigente no puede realizar nuevos alquileres mientras dure dicha restricción.
@@ -126,7 +126,7 @@ La contraseña debe tener al menos 8 caracteres (length(contraseña) >= 8).
 
 ### 4.3. Requisitos funcionales
 
-#### **R.F.1 Usuarios**
+#### **Usuarios**
 
 ##### **R.F.1.1. Consulta de perfil**
 Como usuario, quiero ver mis datos personales registrados para verificar mi información.
@@ -156,7 +156,7 @@ Como usuario, quiero darme de alta en el sistema para disponer de cuenta en la b
   - R.F.1.4.2 Comprobar que el sistema almacena la fecha de registro en el momento del alta (R.I.1).
   - R.F.1.4.3 Comprobar que el sistema deniega el registro si la contraseña introducida tiene menos de 8 caracteres (R.N.10).
 
-#### **R.F.2 Clientes**
+#### **Clientes**
 
 ##### **R.F.2.1. Listado de clientes**
 Como gestor, quiero obtener la lista completa de socios para consultar su información base.
@@ -182,7 +182,7 @@ Como gestor, quiero registrar la baja de un socio para finalizar su vinculación
 **Pruebas de aceptación**:
   - R.F.2.4.1 Comprobar que se registra la fecha de baja asegurando que no sea una fecha futura (R.N.8).
 
-#### **R.F.3 Gestores**
+#### **Gestores**
 
 ##### **R.F.3.1. Listado de gestores**
 Como administrador, quiero consultar la plantilla de gestores para conocer el personal activo.
@@ -208,7 +208,7 @@ Como administrador, quiero retirar los privilegios a un gestor que finaliza su r
 **Pruebas de aceptación**:
   - R.F.3.4.1 Comprobar que el gestor dado de baja pierde sus permisos de administración.
 
-#### **R.F.4 Alquileres**
+#### **Alquileres**
 
 ##### **R.F.4.1. Listado de alquileres activos**
 Como gestor, quiero ver los préstamos en curso para conocer qué libros están fuera.
@@ -234,10 +234,10 @@ Como gestor, quiero formalizar un alquiler asignando una copia física a un soci
 Como gestor, quiero registrar la entrega de un ejemplar anotando la fecha efectiva.
 
 **Pruebas de aceptación**:
-  - R.F.4.4.1 Comprobar que la fecha de devolución efectiva no puede ser anterior a la de alquiler (R.N.2).
+  - R.F.4.4.1 Comprobar que la fecha de devolución efectiva es estrictamente posterior a la de alquiler (no puede ser anterior ni igual) (R.N.2).
   - R.F.4.4.2 Comprobar que, tras la devolución, el estado del alquiler pasa a "devuelto" (R.N.4).
 
-#### **R.F.5 Libros**
+#### **Libros**
 
 ##### **R.F.5.1. Listado del catálogo de libros**
 Como usuario, quiero examinar los títulos del catálogo para conocer la oferta bibliográfica.
@@ -262,7 +262,7 @@ Como gestor, quiero añadir una nueva obra asegurando su correcta catalogación.
   - R.F.5.4.1 Comprobar que el sistema impide registrar un libro si no se le asocia al menos un escritor y al menos un género literario (R.I.5).
   - R.F.5.4.2 Comprobar que el sistema deniega el alta si se introduce un ISBN que ya existe en el catálogo (R.I.5).
 
-#### **R.F.6 Copias Físicas**
+#### **Copias Físicas**
 
 ##### **R.F.6.1. Listado de copias por libro**
 Como gestor, quiero conocer todas las copias físicas correspondientes a un libro concreto.
@@ -288,7 +288,7 @@ Como gestor, quiero actualizar la condición física de un ejemplar a "bien" o "
 **Pruebas de aceptación**:
   - R.F.6.4.1 Comprobar que, si una copia se marca como "mal", el sistema impide nuevos alquileres (R.N.3).
 
-#### **R.F.7 Sucursales**
+#### **Sucursales**
 
 ##### **R.F.7.1. Listado de sucursales**
 Como usuario, quiero ver la relación de sedes físicas existentes para saber dónde acudir.
@@ -314,7 +314,7 @@ Como gestor, quiero comprobar el volumen de ejemplares en depósito frente al l�
 **Pruebas de aceptación**:
   - R.F.7.4.1 Comprobar que se muestra el total de copias físicas y el porcentaje respecto a la capacidad máxima
 
-#### **R.F.8 Escritores**
+#### **Escritores**
 
 ##### **R.F.8.1. Listado de escritores**
 Como usuario, quiero examinar la lista completa de autores registrados para conocer los creadores disponibles en el fondo bibliográfico.
