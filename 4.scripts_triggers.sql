@@ -1,4 +1,4 @@
---Trigger R.N.1: Un cliente no puede tener más de 3 alquileres en el mismo mes.
+-- Trigger R.N.1: Un cliente no puede tener más de 3 alquileres en el mismo mes.
 
 DELIMITER //
 CREATE TRIGGER check_max_alquileres BEFORE INSERT ON Alquileres
@@ -6,7 +6,7 @@ FOR EACH ROW
 BEGIN
 DECLARE numAlquilados INT;
 
---Ver si la fecha de alquiler es valida, revisar q no sea futura
+-- Ver si la fecha de alquiler es valida, revisar q no sea futura
     IF (NEW.fechaAlquiler > CURRENT_DATE())
     THEN SIGNAL SQLSTATE '45000' 
     SET MESSAGE_TEXT = 'Error: No se pueden registrar alquileres con fecha futura.';
@@ -19,7 +19,7 @@ DECLARE numAlquilados INT;
     WHERE clienteId = NEW.clienteId
     AND MONTH(fechaAlquiler) = MONTH(NEW.fechaAlquiler) AND YEAR(fechaAlquiler) = YEAR(NEW.fechaAlquiler);
     
---verifico q no sean 3 o mas
+-- verifico q no sean 3 o mas
 
     IF numAlquilados >= 3 THEN
         SIGNAL SQLSTATE '45000'
@@ -30,7 +30,7 @@ DELIMITER ;
 
 
 
---Trigger R.N.3 y R.N.5: No se puede alquilar una copia si su estado es 'mal' o si ya tiene un alquiler activo.
+-- Trigger R.N.3 y R.N.5: No se puede alquilar una copia si su estado es 'mal' o si ya tiene un alquiler activo.
 
 DELIMITER //
 CREATE TRIGGER check_alquilable BEFORE INSERT ON Alquileres
@@ -40,7 +40,7 @@ BEGIN
 DECLARE estd VARCHAR(25);
 DECLARE activos INT;
 
---Comprobar estado de la copia fisica
+-- Comprobar estado de la copia fisica
 
     SELECT estado INTO estd
     FROM CopiasFisicas
@@ -51,7 +51,7 @@ DECLARE activos INT;
     SET MESSAGE_TEXT = 'La copia fisica esta deteriorada';
     END IF;
 
---Verifico la disponibilidad de la copia fisica
+-- Verifico la disponibilidad de la copia fisica
 
     SELECT COUNT(*) INTO activos 
     FROM Alquileres
@@ -69,7 +69,7 @@ DELIMITER ;
 
 
 
---Trigger R.N.6: Un socio sancionado no puede alquilar.
+-- Trigger R.N.6: Un socio sancionado no puede alquilar.
 
 DELIMITER //
 CREATE TRIGGER socioSancionado BEFORE INSERT ON Alquileres
@@ -78,7 +78,7 @@ BEGIN
 
 DECLARE v_fechaSancion DATE;
 
---compruebo si el cliente esta sancionado
+-- compruebo si el cliente esta sancionado
 
     SELECT fechaSancion INTO v_fechaSancion
     FROM Clientes
@@ -93,7 +93,7 @@ END //
 DELIMITER ;
 
 
---Trigger R.N.7: No se puede añadir una copia si se supera la capacidadMaxima.
+-- Trigger R.N.7: No se puede añadir una copia si se supera la capacidadMaxima.
 
 DELIMITER //
 CREATE TRIGGER capacidadSucursal BEFORE INSERT ON CopiasFisicas
@@ -122,7 +122,7 @@ DECLARE capMax INT;
 END // 
 DELIMITER ;
 
---RN8 Evita registrar una fechaBaja en Clientes que sea futura respecto al día de hoy
+-- RN8 Evita registrar una fechaBaja en Clientes que sea futura respecto al día de hoy
 
 DELIMITER //
 CREATE TRIGGER fecha_baja BEFORE INSERT ON Clientes
@@ -138,7 +138,7 @@ END //
 DELIMITER ;
 
 
---RN9 Fecha de defunción de escritor no futura
+-- RN9 Fecha de defunción de escritor no futura
 DELIMITER //
 CREATE TRIGGER fecha_muerte_escritor BEFORE INSERT ON Escritores
 FOR EACH ROW
@@ -152,9 +152,9 @@ BEGIN
 END //
 DELIMITER ;
 
---Disyunción de Usuario: Un usuario no puede ser Cliente y Gestor a la vez. Al insertar en Cliente, verificar que no exista en Gestor, y viceversa.
+-- Disyunción de Usuario: Un usuario no puede ser Cliente y Gestor a la vez. Al insertar en Cliente, verificar que no exista en Gestor, y viceversa.
 
---Para Clinetes
+-- Para Clinetes
 DELIMITER //
 CREATE TRIGGER check_disyuncion_cliente BEFORE INSERT ON Clientes
 FOR EACH ROW
@@ -173,7 +173,7 @@ END IF;
 END //
 DELIMITER ;
 
---Para Gestores
+-- Para Gestores
 DELIMITER //
 CREATE TRIGGER disyuncion_gestor BEFORE INSERT ON Gestores
 FOR EACH ROW
@@ -193,7 +193,7 @@ END //
 DELIMITER ;
 
 
---fechaBaja verificar
+-- fechaBaja verificar
 
 DELIMITER //
 
@@ -225,7 +225,7 @@ BEGIN
     END IF;
 END //
 
---si tengo q agregarlo
+-- si tengo q agregarlo
 
 CREATE TRIGGER cliente_fechaBaja_update
 BEFORE UPDATE ON Clientes
