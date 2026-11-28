@@ -12,7 +12,7 @@ DECLARE numAlquilados INT;
     SET MESSAGE_TEXT = 'Error: No se pueden registrar alquileres con fecha futura.';
     END IF;
 
---cuento los alquileres de un mes y año
+-- cuento los alquileres de un mes y año
 
     SELECT COUNT(*) INTO numAlquilados
     FROM Alquileres
