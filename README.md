@@ -67,7 +67,7 @@ En definitiva, el proyecto pretende proporcionar una solución que permita a la 
 Como gestor del sistema, quiero registrar y consultar la información de los usuarios para mantener sus datos identificativos y de contacto (nombre, apellidos, teléfono, dirección, contraseña y fecha de registro).
 
 #### R.I.2. Información de clientes
-Como gestor del sistema, quiero registrar y consultar los datos específicos de los clientes para gestionar su condición de socios en la biblioteca (número de socio, estado de sanción y fecha de baja).
+Como gestor del sistema, quiero registrar y consultar los datos específicos de los clientes para gestionar su condición de socios en la biblioteca (número de socio, fecha de sanción y fecha de baja).
 
 #### R.I.3. Información de gestores
 Como administrador del sistema, quiero registrar y consultar la información de los gestores para identificar al personal laboral y asignarles sus sucursales de trabajo (número de empleado y sucursales asignadas).
@@ -79,7 +79,7 @@ Como gestor del sistema, quiero registrar y consultar la información de los alq
 Como gestor del sistema, quiero registrar y consultar la información del catálogo bibliográfico para mantener actualizado el fondo de obras (ISBN, título, año de publicación, editorial, idioma, escritores y géneros literarios asociados).
 
 #### R.I.6. Información de copias físicas
-Como gestor del sistema, quiero registrar y consultar la información de los ejemplares físicos para controlar su localización y estado de conservación (código de barras, estado físico (bien, mal), estantería, disponibilidad derivada (disponible, noDisponible), libro asociado y sucursal de depósito).
+Como gestor del sistema, quiero registrar y consultar la información de los ejemplares físicos para controlar su localización y estado de conservación (código de barras, estado físico (bien, mal), estantería, disponibilidad (disponible, noDisponible), libro asociado y sucursal de depósito).
 
 #### R.I.7. Información de sucursales
 Como gestor del sistema, quiero registrar y consultar la información de las sucursales para conocer sus datos de contacto, horarios y límites de inventario (nombre de la sucursal, dirección, teléfono, horario de atención y capacidad máxima de ejemplares).
@@ -171,7 +171,7 @@ Como gestor, quiero registrar a un nuevo socio asignándole su número identific
   - R.F.2.2.1 Comprobar que no se permite crear un cliente con un número de socio ya existente.
 
 ##### **R.F.2.3. Consulta de condición de cliente**
-Como gestor, quiero comprobar el estado de sanción de un socio para autorizar operaciones.
+Como gestor, quiero comprobar la fecha de sanción de un socio para autorizar operaciones.
 
 **Pruebas de aceptación**:
   - R.F.2.3.1 Comprobar que el sistema indica claramente si el cliente figura como sancionado (R.N.6).
