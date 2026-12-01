@@ -370,25 +370,6 @@ El sistema debe garantizar una disponibilidad ininterrumpida de al menos el 99,5
 #### R.N.F.8. Soporte internacional y codificación de autores
 El sistema debe utilizar el estándar de codificación UTF-8 en el almacenamiento y procesamiento de los nombres, apellidos y textos biográficos de los escritores, garantizando la correcta visualización de caracteres especiales, tildes y grafías internacionales.
 
-### 4.5. Mapa de historias de usuario
-
-| Actividad | Tarea | Historia de usuario | Prioridad |
-| :--- | :--- | :--- | :--- |
-| **Acceso de usuarios** | Autenticación y registro | Como usuario, quiero registrarme con una contraseña segura (mínimo 8 caracteres) e iniciar sesión para acceder al sistema (R.N.10). | Alta |
-| **Acceso de usuarios** | Consultar perfil | Como usuario, quiero consultar mis datos personales de contacto para verificar mi información registrada. | Media |
-| **Gestión de clientes** | Administrar socios | Como gestor, quiero dar de alta clientes, controlar su estado de sanción y tramitar bajas para regular su acceso a préstamos (R.N.6, R.N.8). | Alta |
-| **Gestión de gestores** | Administrar personal | Como administrador, quiero gestionar las altas, modificaciones y bajas de los gestores para controlar los permisos de administración. | Media |
-| **Gestion libros** | Buscar y filtrar obras | Como cliente, quiero buscar libros por título, escritor o género para encontrar obras de mi interés. | Alta |
-| **Gestion libros** | Consultar detalles y autores | Como cliente, quiero consultar la ficha técnica de un libro y la biografía de sus autores para informarme sobre la obra. | Media |
-| **Gestion libros** | Catalogar obras y autores | Como gestor, quiero dar de alta libros y autores con sus datos biográficos y fechas válidas para mantener el catálogo al día (R.N.9). | Alta |
-| **Gestión de sucursales**| Consultar sedes y horarios | Como cliente, quiero conocer las ubicaciones, teléfonos y horarios de las sucursales para saber a cuál acudir. | Media |
-| **Gestión de sucursales**| Administrar sedes | Como gestor, quiero registrar sucursales y controlar su capacidad máxima de almacenamiento de ejemplares (R.N.7). | Media |
-| **Copias físicas** | Consultar disponibilidad | Como cliente, quiero comprobar si una copia física está disponible y en qué estantería y sede se encuentra (R.N.5). | Alta |
-| **Copias físicas** | Inventariar y mantener copias | Como gestor, quiero registrar copias físicas y actualizar su estado físico (bien/mal) para retirar ejemplares deteriorados (R.N.3). | Alta |
-| **Gestión de alquileres**| Tramitar préstamos y devoluciones | Como gestor, quiero registrar préstamos y devoluciones validando cupos, sanciones y el estado de la copia (R.N.1, R.N.2, R.N.3). | Alta |
-| **Gestión de alquileres**| Supervisar alquileres | Como gestor, quiero consultar los alquileres activos y vencidos para reclamar los ejemplares fuera de plazo (R.N.4). | Alta |
-
-
 ## 5. Modelo conceptual
 
 ### 5.1. Diagrama de clases UML
@@ -505,7 +486,7 @@ Restricciones en lenguaje natural:
   * La fecha de baja de un cliente no puede ser una fecha futura (R.N.8).
   * La fecha de muerte de un escritor debe ser posterior a la de su nacimiento y no puede ser futura (R.N.9).
 * **Inventario y sucursales:**
-  * El estado de una copia física solo puede ser "bien" o "mal" (controlado con una regla `CHECK`).
+  * El estado de una copia física solo puede ser "bien" o "mal" (controlado con una regla `CONSTRAINT`).
   * La cantidad de copias físicas en una sucursal no puede superar su capacidad máxima (R.N.7).
 * **Alquileres:**
   * Un cliente no puede hacer más de 3 alquileres en el mismo mes (R.N.1).
@@ -523,7 +504,7 @@ En el diagrama, Usuario se divide en Cliente y Gestor. Decidimos crear **tres ta
 * **Conclusión:** Tener tres tablas evita repetir datos y no deja campos vacíos innecesarios.
 
 #### 2. ¿Cómo manejamos el estado y los datos calculados?
-* **El estado de la copia (bien o mal):** Como solo hay dos opciones y no van a cambiar en el futuro, no creamos otra tabla. Se controla con una regla directa en la base de datos (CHECK (estado IN (bien, mal))). Es más rápido y sencillo.
+* **El estado de la copia (bien o mal):** Como solo hay dos opciones y no van a cambiar en el futuro, no creamos otra tabla. Se controla haciendo que el atributo estado solo pueda tomar una de estas dos opciones (estado ENUM('Bien', 'Mal')). Es más rápido y sencillo.
 * **Datos calculados (/disponibilidad y /estadoAlquiler):** Llevan una barra "/" porque se calculan a partir de las fechas de los alquileres. **No se guardan en las tablas** para no ocupar espacio de más y evitar errores (por ejemplo, que alguien devuelva un libro y la copia siga diciendo "no disponible" por error). Se calculan mediante consultas o vistas (VIEW) cuando el sistema los necesita (R.N.4 y R.N.5).
 
 #### 3. Relaciones de muchos a muchos (Libros con Escritores y Géneros)
@@ -532,15 +513,11 @@ Como un libro puede tener varios autores y un autor puede escribir varios libros
 * Hicimos exactamente lo mismo con LibroGenero.
 
 #### 4. La tabla Alquiler
-Un cliente puede alquilar el mismo libro varias veces a lo largo del año. Por eso, Alquiler es una tabla propia con su propio ID y una regla #(@codigoBarras, fechaAlquiler). Esto asegura que nadie pueda prestar el mismo libro dos veces en el mismo momento, pero permite que un cliente vuelva a leerlo meses después.
+Un cliente puede alquilar el mismo libro varias veces a lo largo del año. Por eso, Alquiler es una tabla propia con su propio ID y una regla #(@clienteId, @copiaFisicaCodigoBarras, fechaAlquiler). Esto asegura que nadie pueda prestar el mismo libro dos veces en el mismo momento, pero permite que un cliente vuelva a leerlo meses después o que otro cliente lo pueda alquilar el mismo dia (un cliente alquila una copia por la mañana y la devuelve al mediodía).
 
 
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
-
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
-- Entidad asociacion (tablas intermedias N a N) (tambien puede ser la asociacion en si), comentarios UML/reglas de negocio 3 trigger;
 
 |       | Entidad Usuario | Entidad Cliente | Entidad Gestor | Entidad Alquiler | Entidad Libro | Entidad Copia_Fisica | Entidad Sucursal |  Entidad Escritor |  Entidad Genero |  
 |:------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|          
@@ -569,8 +546,6 @@ Un cliente puede alquilar el mismo libro varias veces a lo largo del año. Por e
 | CONSTRAINT-chk_alquileres_fecha_devolucion |        |    <p align="center"> x </p>      |        |        |        |        |        |        |        |        |
 | CONSTRAINT-chk_escritores_fecha_muerte |        |        |        |        |        |        |        |        |    <p align="center"> x </p>      |        |
 
-
-Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
 -- fin entregable 3 --
 
 ## Referencias
