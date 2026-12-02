@@ -118,3 +118,17 @@ CREATE TABLE LibrosEscritores (
         ON DELETE CASCADE
         ON UPDATE CASCADE
 );
+
+/* Por si es necesario borrarlas 
+DROP TABLE IF EXISTS Alquileres;
+DROP TABLE IF EXISTS LibrosEscritores;
+DROP TABLE IF EXISTS LibrosGeneros;
+DROP TABLE IF EXISTS CopiasFisicas;
+DROP TABLE IF EXISTS Libros;
+DROP TABLE IF EXISTS Generos;
+DROP TABLE IF EXISTS Escritores;
+DROP TABLE IF EXISTS Sucursales;
+DROP TABLE IF EXISTS Gestores;
+DROP TABLE IF EXISTS Clientes;
+DROP TABLE IF EXISTS Usuarios;
+*/
