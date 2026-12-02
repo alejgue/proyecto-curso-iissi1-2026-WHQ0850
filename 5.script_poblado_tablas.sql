@@ -12,10 +12,10 @@ INSERT INTO Usuarios (id, nombre, apellido, telefono, direccion, contraseña, fe
 -- CLIENTES Y GESTORES VÁLIDOS
 INSERT INTO Clientes (id, usuarioId, numeroSocio, fechaSancion, fechaBaja) VALUES
 (1, 1, 1, NULL, NULL),
-(2, 2, 2, '2026-09-22', NULL),
+(2, 2, 2, NULL,'2026-09-22'),
 (3, 3, 3, NULL, '2025-09-15'),
 (4, 6, 4, NULL, NULL),
-(5, 7, 5, '2026-10-01', '2026-10-01'),
+(5, 7, 5, NULL, '2026-10-01'),
 (6, 8, 6, NULL, '2026-11-18');
 
 INSERT INTO Gestores (id, usuarioId, numeroEmpleado) VALUES
