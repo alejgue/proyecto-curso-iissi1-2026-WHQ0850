@@ -7,18 +7,17 @@ Se considera un retraso cuando la 'fechaDevolucionEfectiva' es mayor
 a la 'fechaLimiteDevolucion', o bien cuando aún no se ha devuelto y la fecha actual 
 ya ha superado el límite de devolución. Muestra solo al gestor con más incidencias.*/
 
-SELECT u.nombre, u.apellido COUNT(a.id) AS total_retrasos
-FROM usuarios u
-JOIN gestores g ON usuarios.id = gestores.usuarioId
-JOIN sucursales s ON g.id = s.gestorId
-JOIN copiasfisicas cf ON s.id = cf.sucursalId
-JOIN alquileres a ON cf.codigoBarras = a.copiaFisicaCodigoBarras
-WHERE  a.fechaDevolucionEfectiva > a.fechaLimiteDevolucion 
-	OR (a.fechaDevolucionEfectiva IS NULL AND CURDATE() > a.fechaLimiteDevolucion)
-ORDER BY g.id, u.nombre DESC
-LIMIT BY 1;
-
-Revisar con sintaxis asignatura
+SELECT u.nombre, u.apellido, s.nombreSucursal, COUNT(a.id) AS total_retrasos
+FROM Usuarios u
+JOIN Gestores g ON u.id = g.usuarioId
+JOIN Sucursales s ON g.id = s.gestorId
+JOIN CopiasFisicas cf ON s.id = cf.sucursalId
+JOIN Alquileres a ON cf.codigoBarras = a.copiaFisicaCodigoBarras
+WHERE a.fechaDevolucionEfectiva > a.fechaLimiteDevolucion 
+   OR (a.fechaDevolucionEfectiva IS NULL AND CURDATE() > a.fechaLimiteDevolucion)
+GROUP BY s.id, u.nombre, u.apellido, s.nombreSucursal
+ORDER BY total_retrasos DESC
+LIMIT 1;
 
 
 /* 2. Encuentra el nombre, apellidos y teléfono 
@@ -34,17 +33,22 @@ JOIN libros l ON cf.libroIsbn = l.isbn
 JOIN librosgeneros lg ON l.isbn = lg.libroIsbn
 JOIN generos g ON lg.generoId = g.id
 WHERE g.nombre = 'Ciencia Ficción'
-GROUP BY u.nombre, u.apellido, u.telefono
-HAVING COUNT(DISTINCT DATE_FORMAT(a.fechaAlquiler, '%Y-%m-%d')) > 3;
+  AND YEAR(a.fechaAlquiler) = YEAR(CURDATE())
+GROUP BY c.id, u.nombre, u.apellido, u.telefono
+HAVING COUNT(DISTINCT a.id) > 3;
 
 /* 3. Muestra el título y el ISBN de todos los libros que nunca han sido 
 alquilados por un cliente que se encuentre actualmente sancionado.*/
-SELECT l.titulo, l.isbn 
-FROM libros l
-JOIN copiasfisicas cf ON l.isbn = cf.libroIsbn
-JOIN alquileres a ON cf.codigoBarras = a.copiaFisicaCodigoBarras
-JOIN clientes c ON a.clienteId = c.id -- podria hacer join y de ahi sacar las id de los ya sancionados 
-WHERE clientes.fechaSancion IS NULL; 
+
+SELECT l.titulo, l.isbn
+FROM Libros l
+WHERE l.isbn NOT IN (
+    SELECT cf.libroIsbn
+    FROM CopiasFisicas cf
+    JOIN Alquileres a ON cf.codigoBarras = a.copiaFisicaCodigoBarras
+    JOIN Clientes c ON a.clienteId = c.id
+    WHERE c.fechaSancion IS NOT NULL
+);
 
 
 /* 4. Obtén el 'numeroSocio', el 'nombre' y los 'apellidos' de aquellos clientes 
