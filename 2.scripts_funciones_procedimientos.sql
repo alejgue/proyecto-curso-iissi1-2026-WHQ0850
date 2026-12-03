@@ -60,6 +60,16 @@ END //
 
 DELIMITER ;
 	
+-- ==================================================================================================================================
+-- PRUEBAS DE LA FUNCIÓN: f_dias_retraso (Usando los alquileres ya insertados)
+-- ==================================================================================================================================
+SELECT 
+    f_dias_retraso(1) AS alquiler1_a_tiempo_esp_0,
+    f_dias_retraso(2) AS alquiler2_activo,
+    f_dias_retraso(3) AS alquiler3_tarde_esp_7,
+    f_dias_retraso(6) AS alquiler6_activo;
+	
+	
 	
 -- PROCEDIMIENTOS
 /* 
@@ -98,7 +108,7 @@ BEGIN
 	DECLARE EXIT HANDLER FOR SQLEXCEPTION
   BEGIN
       ROLLBACK;
-      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Error al registrar el alquiler';
+      RESIGNAL;
   END;
 
 	START TRANSACTION;
@@ -128,7 +138,20 @@ END //
 
 DELIMITER ;
 
+-- ==================================================================================================================================
+-- PRUEBAS DEL PROCEDIMIENTO: p_registrar_alquiler
+-- ==================================================================================================================================
+-- Caso Positivo: Cliente 1 (limpio, solo tiene 1 activo: el ID 2) alquila 'CB-0001' (libre y 'Bien') -> Debe funcionar
+CALL p_registrar_alquiler(1, 'CB-0001');
+SELECT * FROM Alquileres WHERE clienteId = 1;
 
+-- Caso Negativo 1: Cliente 2 (sancionado desde '2026-09-22') intenta alquilar 'CB-0003' -> Error cliente sancionado
+-- CALL p_registrar_alquiler(2, 'CB-0003');
+
+-- Caso Negativo 2: Cliente 999 (inexistente) intenta alquilar 'CB-0003' -> Error cliente no existe
+-- CALL p_registrar_alquiler(999, 'CB-0003');
+  
+    
 /*
 2. Cree un procedimiento almacenado llamado 'p_sancionar_morosos' (sin 
 parámetros de entrada).
@@ -166,3 +189,15 @@ BEGIN
 END //
 
 DELIMITER ;
+
+-- ==================================================================================================================================
+-- PRUEBAS DEL PROCEDIMIENTO: p_sancionar_morosos
+-- ==================================================================================================================================
+-- Insertamos un alquiler antiguo al Cliente 4 (sin devolver, límite hace 40 días) para comprobar que lo sanciona:
+INSERT INTO Alquileres (id, clienteId, fechaLimiteDevolucion, fechaDevolucionEfectiva, copiaFisicaCodigoBarras, fechaAlquiler)
+VALUES (10, 4, DATE_SUB(CURDATE(), INTERVAL 40 DAY), NULL, 'CB-0005', DATE_SUB(CURDATE(), INTERVAL 55 DAY));
+
+-- Antes: Cliente 4 tiene fechaSancion = NULL;
+SELECT id, numeroSocio, fechaSancion FROM Clientes;
+
+CALL p_sancionar_morosos();
