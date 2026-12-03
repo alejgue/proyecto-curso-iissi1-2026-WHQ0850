@@ -119,7 +119,37 @@ CREATE TABLE LibrosEscritores (
         ON UPDATE CASCADE
 );
 
-/* Por si es necesario borrarlas 
+/* Borrar solo los datos (mantiene las tablas) 
+DELETE FROM Alquileres;
+DELETE FROM LibrosEscritores;
+DELETE FROM LibrosGeneros;
+DELETE FROM CopiasFisicas;
+DELETE FROM Libros;
+DELETE FROM Generos;
+DELETE FROM Escritores;
+DELETE FROM Sucursales;
+DELETE FROM Gestores;
+DELETE FROM Clientes;
+DELETE FROM Usuarios;
+*/
+
+/* Vaciar tablas por completo y reiniciar AUTO_INCREMENT 
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE Alquileres;
+TRUNCATE TABLE LibrosEscritores;
+TRUNCATE TABLE LibrosGeneros;
+TRUNCATE TABLE CopiasFisicas;
+TRUNCATE TABLE Libros;
+TRUNCATE TABLE Generos;
+TRUNCATE TABLE Escritores;
+TRUNCATE TABLE Sucursales;
+TRUNCATE TABLE Gestores;
+TRUNCATE TABLE Clientes;
+TRUNCATE TABLE Usuarios;
+SET FOREIGN_KEY_CHECKS = 1;
+*/
+
+/* Borrar tablas junto con sus datos 
 DROP TABLE IF EXISTS Alquileres;
 DROP TABLE IF EXISTS LibrosEscritores;
 DROP TABLE IF EXISTS LibrosGeneros;
