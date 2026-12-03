@@ -209,6 +209,12 @@ BEGIN
     DECLARE v_fechaRegistro DATE;
 
     IF NEW.fechaBaja IS NOT NULL THEN
+
+        -- Comprobar que no sea futura
+        IF NEW.fechaBaja > CURDATE() THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'La fecha de baja no puede ser posterior a la fecha actual';
+        END IF;
     
     -- Comprobar que no sea anterior a fechaRegistro del Usuario
         SELECT fechaRegistro INTO v_fechaRegistro
