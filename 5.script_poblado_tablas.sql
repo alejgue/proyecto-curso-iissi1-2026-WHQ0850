@@ -12,7 +12,7 @@ INSERT INTO Usuarios (id, nombre, apellido, telefono, direccion, contraseña, fe
 -- CLIENTES Y GESTORES VÁLIDOS
 INSERT INTO Clientes (id, usuarioId, numeroSocio, fechaSancion, fechaBaja) VALUES
 (1, 1, 1, NULL, NULL),
-(2, 2, 2, NULL,'2026-09-22'),
+(2, 2, 2, '2026-09-22', NULL),
 (3, 3, 3, NULL, '2025-09-15'),
 (4, 6, 4, NULL, NULL),
 (5, 7, 5, NULL, '2026-10-01'),
@@ -91,7 +91,7 @@ INSERT INTO CopiasFisicas (codigoBarras, estado, estanteria, libroIsbn, sucursal
 INSERT INTO Alquileres (id, clienteId, fechaLimiteDevolucion, fechaDevolucionEfectiva, copiaFisicaCodigoBarras, fechaAlquiler) VALUES
 (1, 1, '2026-10-20', '2026-10-18', 'CB-0001', '2026-10-05'),
 (2, 1, '2026-11-28', NULL, 'CB-0002', '2026-11-12'),
-(3, 2, '2026-09-15', '2026-09-22', 'CB-0003', '2026-09-01'),
+(3, 3, '2026-09-15', '2026-09-22', 'CB-0003', '2026-09-01'),
 (4, 3, '2025-08-20', '2025-08-19', 'CB-0005', '2025-08-05'),
 (5, 4, '2026-11-15', '2026-11-05', 'CB-0006', '2026-11-01'),
 (6, 4, '2026-11-10', NULL, 'CB-0007', '2026-10-25'),
