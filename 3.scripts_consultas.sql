@@ -59,18 +59,20 @@ en cada sucursal, mostrando todos los libros del catálogo y todas las sucursale
 (aunque una sucursal no tenga copias de un libro o el contador sea 0). */
 
 SELECT s.nombreSucursal, l.titulo, l.isbn, COUNT(cf.codigoBarras) AS total_copias
-FROM sucursales s, libros l
-LEFT JOIN copiasfisicas cf
-    ON cf.sucursalId = s.id
-   AND cf.libroIsbn = l.isbn
+FROM libros l
+JOIN sucursales s
+LEFT JOIN copiasfisicas cf ON (l.isbn, s.id) = (cf.libroIsbn, cf.sucursalId)
 GROUP BY s.id, s.nombreSucursal, l.isbn, l.titulo;
 
 /* OTRA FORMA
 SELECT s.nombreSucursal, l.titulo, l.isbn, COUNT(cf.codigoBarras) AS total_copias
 FROM libros l
-JOIN sucursales s
-LEFT JOIN copiasfisicas cf ON (l.isbn, s.id) = (cf.libroIsbn, cf.sucursalId)
-GROUP BY s.id, s.nombreSucursal, l.isbn, l.titulo;
+CROSS JOIN sucursales s
+LEFT JOIN copiasfisicas cf
+    ON cf.libroIsbn = l.isbn
+   AND cf.sucursalId = s.id
+GROUP BY s.id, s.nombreSucursal, l.isbn, l.titulo
+ORDER BY s.nombreSucursal, l.titulo;
 */
 
 
