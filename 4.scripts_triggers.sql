@@ -238,7 +238,7 @@ BEGIN
     DECLARE v_fechaRegistro DATE;
 
     IF NEW.fechaBaja IS NOT NULL THEN
-        -- Comprobar que no sea futura
+      -- Comprobar que no sea futura
         IF NEW.fechaBaja > CURDATE() THEN
             SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'La fecha de baja no puede ser posterior a la fecha actual';
@@ -258,6 +258,41 @@ BEGIN
 END //
 
 DELIMITER ;
+
+/*
+-- Trigger Extra 1: Al insertar un alquiler, si 'fechaLimiteDevolucion' es NULL, asignarle automáticamente la 'fechaAlquiler' más 15 días.
+
+DELIMITER //
+
+CREATE TRIGGER trg_alquiler_fecha_limite_defecto
+BEFORE INSERT ON alquileres
+FOR EACH ROW
+BEGIN
+    IF NEW.fechaLimiteDevolucion IS NULL THEN
+        SET NEW.fechaLimiteDevolucion = DATE_ADD(NEW.fechaAlquiler, INTERVAL 15 DAY);
+    END IF;
+END //
+
+DELIMITER ;
+
+-- Trigger Extra 2: Tras actualizar un cliente (AFTER UPDATE), si pasa de no sancionado ('fechaSancion' NULL) a sancionado, 
+-- actualizar la fecha de sus alquileres a la fecha actual (CURDATE()).
+
+DELIMITER //
+
+CREATE TRIGGER trg_cliente_sancion_actualizar_alquileres
+AFTER UPDATE ON clientes
+FOR EACH ROW
+BEGIN
+    IF OLD.fechaSancion IS NULL AND NEW.fechaSancion IS NOT NULL THEN
+        UPDATE alquileres
+        SET fechaAlquiler = CURDATE()
+        WHERE clienteId = NEW.id;
+    END IF;
+END //
+
+DELIMITER ;
+*/
 
 -- ----------------------------------------------------------------------------------------------------------------------------------
 
