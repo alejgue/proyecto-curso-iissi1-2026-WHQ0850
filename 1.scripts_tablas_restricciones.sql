@@ -122,7 +122,7 @@ CREATE TABLE LibrosEscritores (
 /* Borrar solo los datos (mantiene las tablas) 
 DELETE FROM Alquileres;
 DELETE FROM LibrosEscritores;
-DELETE FROM LibrosGeneros;rincondellibrorincondellibro
+DELETE FROM LibrosGeneros;
 DELETE FROM CopiasFisicas;
 DELETE FROM Libros;
 DELETE FROM Generos;
