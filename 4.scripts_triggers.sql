@@ -229,7 +229,10 @@ BEGIN
     END IF;
 END //
 
+DELIMITER ;
+
 -- si tengo que agregarlo
+DELIMITER //
 
 CREATE TRIGGER cliente_fechaBaja_update
 BEFORE UPDATE ON Clientes
@@ -347,5 +350,5 @@ DELIMITER ;
 -- INSERT INTO Gestores (id, usuarioId, numeroEmpleado)
 -- VALUES (91, 1, 999);
 
---cliente_fechaBaja_update
+-- cliente_fechaBaja_update
 -- UPDATE Clientes SET fechaBaja = '2023-01-01' WHERE id = 1;

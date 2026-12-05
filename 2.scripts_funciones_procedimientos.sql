@@ -22,7 +22,7 @@ Instrucciones:
     3. La función debe ser deterministica.
 */
 	
-	DELIMITER //
+DELIMITER //
 
 CREATE OR REPLACE FUNCTION f_dias_retraso(p_alquilerId INT) 
 RETURNS INT
@@ -196,8 +196,10 @@ DELIMITER ;
 -- PRUEBAS DEL PROCEDIMIENTO: p_sancionar_morosos
 -- ==================================================================================================================================
 -- Insertamos un alquiler antiguo al Cliente 4 (sin devolver, límite hace 40 días) para comprobar que lo sanciona:
--- INSERT INTO Alquileres (id, clienteId, fechaLimiteDevolucion, fechaDevolucionEfectiva, copiaFisicaCodigoBarras, fechaAlquiler)
--- VALUES (10, 4, DATE_SUB(CURDATE(), INTERVAL 40 DAY), NULL, 'CB-0005', DATE_SUB(CURDATE(), INTERVAL 55 DAY));
+/*
+INSERT INTO Alquileres (id, clienteId, fechaLimiteDevolucion, fechaDevolucionEfectiva, copiaFisicaCodigoBarras, fechaAlquiler)
+VALUES (15, 4, DATE_SUB(CURDATE(), INTERVAL 40 DAY), NULL, 'CB-0005', DATE_SUB(CURDATE(), INTERVAL 55 DAY));
+*/
 
 -- Antes: Cliente 4 tiene fechaSancion = NULL;
 -- SELECT id, numeroSocio, fechaSancion FROM Clientes;

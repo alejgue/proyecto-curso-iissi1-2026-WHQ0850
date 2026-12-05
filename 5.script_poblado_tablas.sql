@@ -54,7 +54,8 @@ INSERT INTO Generos (id, nombre) VALUES
 (3, 'Fantasía épica'),
 (4, 'Novela psicológica'),
 (5, 'Humor'),
-(6, 'Misterio');
+(6, 'Misterio'),
+(7, 'Ciencia Ficción');
 
 -- LIBROS ESCRITORES
 INSERT INTO LibrosEscritores (id, libroIsbn, escritorId) VALUES
@@ -74,7 +75,11 @@ INSERT INTO LibrosGeneros (id, libroIsbn, generoId) VALUES
 (4, '9780140449136', 4),
 (5, '9788497931021', 3),
 (6, '9788497931021', 5),
-(7, '9788408163435', 6);
+(7, '9788408163435', 6),
+(8, '9788445000663', 7),
+(9, '9788497931021', 7),
+(10, '9788408163435', 7),
+(11, '9788497592208', 7);
 
 -- COPIAS FÍSICAS
 INSERT INTO CopiasFisicas (codigoBarras, estado, estanteria, libroIsbn, sucursalId) VALUES
@@ -85,7 +90,11 @@ INSERT INTO CopiasFisicas (codigoBarras, estado, estanteria, libroIsbn, sucursal
 ('CB-0005', 'Bien', 'D-08', '9780140449136', 2),
 ('CB-0006', 'Bien', 'E-02', '9788497931021', 3),
 ('CB-0007', 'Bien', 'F-10', '9788408163435', 3),
-('CB-0008', 'Bien', 'F-11', '9788408163435', 1);
+('CB-0008', 'Bien', 'F-11', '9788408163435', 1),
+('CB-0009', 'Bien', 'H-01', '9788445000663', 1),
+('CB-0010', 'Bien', 'H-02', '9788497931021', 1),
+('CB-0011', 'Bien', 'H-03', '9788408163435', 1),
+('CB-0012', 'Bien', 'H-04', '9788497592208', 1);
 
 -- ALQUILERES VÁLIDOS
 INSERT INTO Alquileres (id, clienteId, fechaLimiteDevolucion, fechaDevolucionEfectiva, copiaFisicaCodigoBarras, fechaAlquiler) VALUES
@@ -95,6 +104,8 @@ INSERT INTO Alquileres (id, clienteId, fechaLimiteDevolucion, fechaDevolucionEfe
 (4, 3, '2025-08-20', '2025-08-19', 'CB-0005', '2025-08-05'),
 (5, 4, '2026-11-15', '2026-11-05', 'CB-0006', '2026-11-01'),
 (6, 4, '2026-11-10', NULL, 'CB-0007', '2026-10-25'),
-(7, 4, '2026-12-02', NULL, 'CB-0008', '2026-11-18');
-
-
+(7, 4, '2026-12-02', NULL, 'CB-0008', '2026-11-18'),
+(8, 4, '2026-03-15', '2026-03-10', 'CB-0009', '2026-03-01'),
+(9, 4, '2026-05-15', '2026-05-12', 'CB-0010', '2026-05-01'),
+(10, 4, '2026-07-15', '2026-07-10', 'CB-0011', '2026-07-01'),
+(11, 4, '2026-09-15', '2026-09-12', 'CB-0012', '2026-09-01');
