@@ -308,7 +308,7 @@ DELIMITER ;
 
 -- socioSancionado
 -- INSERT INTO Alquileres (id, clienteId, fechaLimiteDevolucion, fechaDevolucionEfectiva, copiaFisicaCodigoBarras, fechaAlquiler)
--- VALUES (106, 2, '2026-12-10', NULL, 'CB-0001', '2026-11-25');
+-- VALUES (106, 2, '2026-12-10', NULL, 'CB-0003', '2026-11-25');
 
 -- capacidadSucursal
 -- INSERT INTO Sucursales (id, nombreSucursal, direccion, telefono, horarioAtencion, capacidadMaxima, gestorId)
