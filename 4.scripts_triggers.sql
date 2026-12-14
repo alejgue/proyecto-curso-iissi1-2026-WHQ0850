@@ -125,78 +125,6 @@ DELIMITER ;
 
 
 -- Trigger R.N.8: Evita registrar una fechaBaja en clientes que sea futura respecto al día de hoy
-
-DELIMITER //
-CREATE TRIGGER fecha_baja BEFORE INSERT ON Clientes
-FOR EACH ROW
-BEGIN
-
-    IF (NEW.fechaBaja IS NOT NULL AND NEW.fechaBaja > CURRENT_DATE())
-    THEN SIGNAL SQLSTATE '45000'
-    SET MESSAGE_TEXT = 'La fecha de baja del cliente no puede ser una fecha futura';
-    END IF;
-    
-END //
-DELIMITER ;
-
-
-
--- Trigger R.N.9: Fecha de defunción de escritor no puede ser futura
-DELIMITER //
-CREATE TRIGGER fecha_muerte_escritor BEFORE INSERT ON Escritores
-FOR EACH ROW
-BEGIN
-
-    IF (NEW.fechaMuerte IS NOT NULL AND NEW.fechaMuerte > CURRENT_DATE())
-    THEN SIGNAL SQLSTATE '45000'
-    SET MESSAGE_TEXT = 'La fecha de defunción del escritor no puede ser una fecha futura';
-    END IF;
-
-END //
-DELIMITER ;
-
-
-
--- Disyunción de Usuario: Un usuario no puede ser Cliente y Gestor a la vez. Al insertar en Cliente, verificar que no exista en Gestor, y viceversa.
-
--- Para Clinetes
-DELIMITER //
-CREATE TRIGGER check_disyuncion_cliente BEFORE INSERT ON Clientes
-FOR EACH ROW
-BEGIN
-
-DECLARE existeGestor INT; 
-
-SELECT COUNT(*) INTO existeGestor
-FROM Gestores
-WHERE usuarioId = NEW.usuarioId;
-IF (existeGestor > 0)
-THEN SIGNAL SQLSTATE '45000'
-SET MESSAGE_TEXT = 'El usuario ya está registrado como Gestor';
-END IF;
-
-END //
-DELIMITER ;
-
--- Para Gestores
-DELIMITER //
-CREATE TRIGGER disyuncion_gestor BEFORE INSERT ON Gestores
-FOR EACH ROW
-BEGIN
-
-DECLARE existeCliente INT;
-
-    SELECT COUNT(*) INTO existeCliente 
-    FROM Clientes
-    WHERE usuarioId = NEW.usuarioId;
-    IF (existeCliente > 0)
-    THEN SIGNAL SQLSTATE '45000'
-    SET MESSAGE_TEXT = 'El usuario ya está registrado como Cliente';
-    END IF;
-    
-END //
-DELIMITER ;
-
 -- verificar fechaBaja 
 
 DELIMITER //
@@ -260,6 +188,64 @@ BEGIN
     END IF;
 END //
 
+DELIMITER ;
+
+
+
+-- Trigger R.N.9: Fecha de defunción de escritor no puede ser futura
+DELIMITER //
+CREATE TRIGGER fecha_muerte_escritor BEFORE INSERT ON Escritores
+FOR EACH ROW
+BEGIN
+
+    IF (NEW.fechaMuerte IS NOT NULL AND NEW.fechaMuerte > CURRENT_DATE())
+    THEN SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'La fecha de defunción del escritor no puede ser una fecha futura';
+    END IF;
+
+END //
+DELIMITER ;
+
+
+
+-- Disyunción de Usuario: Un usuario no puede ser Cliente y Gestor a la vez. Al insertar en Cliente, verificar que no exista en Gestor, y viceversa.
+
+-- Para Clinetes
+DELIMITER //
+CREATE TRIGGER check_disyuncion_cliente BEFORE INSERT ON Clientes
+FOR EACH ROW
+BEGIN
+
+DECLARE existeGestor INT; 
+
+SELECT COUNT(*) INTO existeGestor
+FROM Gestores
+WHERE usuarioId = NEW.usuarioId;
+IF (existeGestor > 0)
+THEN SIGNAL SQLSTATE '45000'
+SET MESSAGE_TEXT = 'El usuario ya está registrado como Gestor';
+END IF;
+
+END //
+DELIMITER ;
+
+-- Para Gestores
+DELIMITER //
+CREATE TRIGGER disyuncion_gestor BEFORE INSERT ON Gestores
+FOR EACH ROW
+BEGIN
+
+DECLARE existeCliente INT;
+
+    SELECT COUNT(*) INTO existeCliente 
+    FROM Clientes
+    WHERE usuarioId = NEW.usuarioId;
+    IF (existeCliente > 0)
+    THEN SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'El usuario ya está registrado como Cliente';
+    END IF;
+    
+END //
 DELIMITER ;
 
 /*
